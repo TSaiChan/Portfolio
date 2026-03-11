@@ -50,17 +50,22 @@ const PROJECTS = [
 ];
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 60 },
+  hidden: { opacity: 0, y: 50, scale: 0.95 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.12, duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+    scale: 1,
+    transition: {
+      delay: i * 0.12,
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
   }),
 };
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-32 px-6">
+    <section id="projects" className="py-20 md:py-32 px-5 sm:px-6">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <motion.div
@@ -68,7 +73,7 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-16"
+          className="mb-12 md:mb-16"
         >
           <p className="text-xs font-medium tracking-[0.3em] uppercase text-[#a8ff78] mb-3">
             Selected Work
@@ -82,7 +87,7 @@ export default function Projects() {
         </motion.div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           {PROJECTS.map((project, i) => (
             <motion.a
               key={project.title}
@@ -93,9 +98,9 @@ export default function Projects() {
               variants={cardVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true }}
-              whileHover={{ scale: 1.02 }}
-              className="group relative rounded-2xl p-7 cursor-pointer overflow-hidden"
+              viewport={{ once: true, margin: "-60px" }}
+              whileHover={{ scale: 1.02, y: -3 }}
+              className="group relative rounded-2xl p-6 sm:p-7 cursor-pointer overflow-hidden block"
               style={{
                 background: "rgba(255,255,255,0.03)",
                 border: "1px solid rgba(255,255,255,0.07)",
@@ -114,7 +119,7 @@ export default function Projects() {
               {/* Top row */}
               <div className="flex items-start justify-between mb-5">
                 <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
+                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-xl sm:text-2xl"
                   style={{ background: `${project.color}15` }}
                 >
                   {project.icon}
@@ -146,7 +151,7 @@ export default function Projects() {
                 {project.category}
               </p>
 
-              <h3 className="text-xl font-bold text-white mb-1 transition-all">
+              <h3 className="text-lg sm:text-xl font-bold text-white mb-1 transition-all">
                 {project.title}
               </h3>
               <p className="text-sm text-[#555] mb-3 font-medium">{project.subtitle}</p>

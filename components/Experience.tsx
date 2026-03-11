@@ -50,16 +50,30 @@ const EXPERIENCES = [
   },
 ];
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 50, scale: 0.97 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      delay: i * 0.15,
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  }),
+};
+
 export default function Experience() {
   return (
-    <section id="experience" className="py-32 px-6">
+    <section id="experience" className="py-20 md:py-32 px-5 sm:px-6">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-16"
+          className="mb-12 md:mb-16"
         >
           <p className="text-xs font-medium tracking-[0.3em] uppercase text-[#78ffd6] mb-3">
             Career
@@ -70,7 +84,7 @@ export default function Experience() {
         </motion.div>
 
         <div className="relative">
-          {/* Vertical timeline line */}
+          {/* Vertical timeline line — desktop only */}
           <motion.div
             initial={{ scaleY: 0 }}
             whileInView={{ scaleY: 1 }}
@@ -80,17 +94,18 @@ export default function Experience() {
             className="absolute left-7 top-0 bottom-0 w-px bg-gradient-to-b from-[#a8ff78] via-[#78ffd6] to-transparent hidden md:block"
           />
 
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-6 md:gap-8">
             {EXPERIENCES.map((exp, i) => (
               <motion.div
                 key={exp.company}
-                initial={{ opacity: 0, x: -40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.15, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                custom={i}
+                variants={cardVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-60px" }}
                 className="relative md:pl-20"
               >
-                {/* Timeline dot */}
+                {/* Timeline dot — desktop only */}
                 <div
                   className="absolute left-4 top-6 w-7 h-7 rounded-full border-2 items-center justify-center hidden md:flex"
                   style={{
@@ -107,20 +122,20 @@ export default function Experience() {
 
                 {/* Card */}
                 <div
-                  className="rounded-2xl p-7 group hover:scale-[1.01] transition-transform duration-300"
+                  className="rounded-2xl p-5 sm:p-7 group hover:scale-[1.01] transition-transform duration-300"
                   style={{
                     background: "rgba(255,255,255,0.03)",
                     border: "1px solid rgba(255,255,255,0.07)",
                   }}
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4 mb-5">
                     <div>
-                      <h3 className="text-xl font-bold text-white mb-1">{exp.company}</h3>
-                      <p className="font-medium" style={{ color: exp.color }}>
+                      <h3 className="text-lg sm:text-xl font-bold text-white mb-1">{exp.company}</h3>
+                      <p className="text-sm sm:text-base font-medium" style={{ color: exp.color }}>
                         {exp.role}
                       </p>
                     </div>
-                    <div className="flex flex-col items-start sm:items-end gap-1">
+                    <div className="flex flex-row sm:flex-col items-center sm:items-end gap-2 sm:gap-1 flex-wrap">
                       <span className="text-sm text-[#555] font-mono">{exp.period}</span>
                       <div className="flex items-center gap-2">
                         <span className="text-xs text-[#444]">{exp.location}</span>

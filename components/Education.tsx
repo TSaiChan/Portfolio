@@ -34,14 +34,14 @@ const EDUCATION = [
 
 export default function Education() {
   return (
-    <section id="education" className="py-32 px-6">
+    <section id="education" className="py-20 md:py-32 px-5 sm:px-6">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-16"
+          className="mb-12 md:mb-16"
         >
           <p className="text-xs font-medium tracking-[0.3em] uppercase text-[#78ffd6] mb-3">
             Academic background
@@ -55,12 +55,12 @@ export default function Education() {
           {EDUCATION.map((edu, i) => (
             <motion.div
               key={edu.institution}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.12, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 40, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ delay: i * 0.12, duration: 0.7, ease: [0.22, 1, 0.36, 1] as const }}
               whileHover={{ scale: 1.01 }}
-              className="flex items-center gap-6 rounded-2xl p-6"
+              className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 rounded-2xl p-5 sm:p-6"
               style={{
                 background: "rgba(255,255,255,0.03)",
                 border: "1px solid rgba(255,255,255,0.06)",
@@ -77,7 +77,7 @@ export default function Education() {
                 <p className="text-sm text-[#888] mt-0.5">{edu.degree}</p>
                 <p className="text-xs text-[#555] mt-1">{edu.board}</p>
               </div>
-              <div className="text-right flex-shrink-0">
+              <div className="text-left sm:text-right flex-shrink-0 sm:ml-auto">
                 <p className="text-sm font-mono text-[#555]">{edu.period}</p>
                 <p
                   className="mt-1 text-lg font-bold"

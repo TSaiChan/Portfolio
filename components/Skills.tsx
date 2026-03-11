@@ -53,14 +53,14 @@ const SKILLS_GROUPS = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-32 px-6">
+    <section id="skills" className="py-20 md:py-32 px-5 sm:px-6">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-16"
+          className="mb-12 md:mb-16"
         >
           <p className="text-xs font-medium tracking-[0.3em] uppercase text-[#a8ff78] mb-3">
             Toolbox
@@ -70,14 +70,14 @@ export default function Skills() {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
           {SKILLS_GROUPS.map((group, gi) => (
             <motion.div
               key={group.category}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: gi * 0.1, duration: 0.7 }}
+              initial={{ opacity: 0, y: 40, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ delay: gi * 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] as const }}
             >
               <p
                 className="text-xs font-medium tracking-[0.25em] uppercase mb-4"

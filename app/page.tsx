@@ -18,8 +18,8 @@ export default function Home() {
     <>
       <Navbar />
 
-      {/* Hero — 500vh scroll container. Canvas + Overlay share the same ref so they track identical scroll progress. */}
-      <div ref={scrollyRef} className="relative" style={{ height: "500vh", position: "relative" }}>
+      {/* Hero — scroll container. 280vh on mobile, 500vh on desktop so the canvas sequence isn't exhausting on small screens. */}
+      <div ref={scrollyRef} className="relative" style={{ height: "clamp(280vh, 50vw + 280vh, 500vh)", position: "relative" }}>
         <ScrollyCanvas containerRef={scrollyRef} />
 
         {/* Overlay lives in its OWN sticky layer, z-10, on top of canvas */}
